@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#153c2f" />
+    <meta name="description" content="墨卷图书馆管理系统 —— 清晰、温暖、完整的馆藏与借阅管理平台。" />
+    <title>墨卷图书馆管理系统</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/pages.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-screen">
+        <div class="boot-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" role="img">
+            <rect width="64" height="64" rx="18" fill="#D9A45D" />
+            <path d="M15 19c6-2 11-1 17 4v24c-6-5-11-6-17-4V19Z" fill="#153D2F" />
+            <path d="M49 19c-6-2-11-1-17 4v24c6-5 11-6 17-4V19Z" fill="#1E4E3C" />
+            <path d="M32 23v24" stroke="#F6E7CF" stroke-width="2" stroke-linecap="round" />
+            <path d="M39 12c4.5 0 8 3.5 8 8-4.5 0-8-3.5-8-8Z" fill="#FFF6E8" />
+          </svg>
+        </div>
+        <div class="boot-title">墨卷图书馆</div>
+        <div class="boot-sub">MOJUAN LIBRARY</div>
+        <div class="boot-loader" aria-label="正在载入"></div>
+      </div>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" aria-live="polite" aria-atomic="false"></div>
+    <noscript>
+      <div style="padding: 40px; text-align: center; font-family: sans-serif">
+        墨卷图书馆需要启用 JavaScript 才能正常使用，请在浏览器设置中开启后刷新页面。
+      </div>
+    </noscript>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

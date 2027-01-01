@@ -1,0 +1,9 @@
+.git
+.github
+data
+release
+docs
+*.log
+.env
+.DS_Store
+Thumbs.db

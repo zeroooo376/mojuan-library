@@ -1,0 +1,27 @@
+services:
+  mojuan-library:
+    build: .
+    container_name: mojuan-library
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /app/data
+      APP_TIMEZONE: "${APP_TIMEZONE:-Asia/Shanghai}"
+      # 首次启动是否写入演示数据。正式环境请改成 "false" 并使用全新的数据卷。
+      SEED_DEMO: "${SEED_DEMO:-true}"
+      # 正式环境务必设置 ADMIN_PASSWORD，并在 HTTPS 下把 COOKIE_SECURE 设为 "true"。
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_NAME: "${ADMIN_NAME:-图书馆管理员}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-Admin@123}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+    volumes:
+      - mojuan-data:/app/data
+
+volumes:
+  mojuan-data:
+    name: mojuan-library-data

@@ -1,0 +1,25 @@
+{
+  "name": "mojuan-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "墨卷图书馆管理系统 —— 零依赖的全栈图书借阅与馆藏管理平台",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "check": "node --check server.mjs"
+  },
+  "keywords": [
+    "library",
+    "library-management",
+    "nodejs",
+    "sqlite",
+    "zero-dependency"
+  ],
+  "license": "MIT"
+}

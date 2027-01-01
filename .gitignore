@@ -1,0 +1,24 @@
+# Runtime data (contains user accounts and business data)
+data/*
+!data/.gitkeep
+
+# Local environment
+.env
+.env.local
+
+# Logs and system files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test and build artifacts
+coverage/
+tmp/
+dist/
+release/
+node_modules/
+
+# Editor folders
+.idea/
+.vscode/

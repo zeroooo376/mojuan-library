@@ -1,0 +1,34 @@
+# Render Blueprint 示例
+# 说明：此配置使用持久化磁盘保存 SQLite 数据；请按 Render 当期套餐规则选择支持磁盘的方案。
+# 创建 Blueprint 后，到服务的 Environment 中查看自动生成的 ADMIN_PASSWORD，用于首次登录。
+services:
+  - type: web
+    name: mojuan-library
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_TIMEZONE
+        value: Asia/Shanghai
+      - key: SEED_DEMO
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_NAME
+        value: 图书馆管理员
+      - key: ADMIN_PASSWORD
+        generateValue: true
+    disk:
+      name: mojuan-data
+      mountPath: /var/data
+      sizeGB: 1
